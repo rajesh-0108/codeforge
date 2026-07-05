@@ -1,0 +1,474 @@
+[
+  {
+    "id": "607f2ea6-9769-4523-8f50-c9fd0e5aa597",
+    "timestamp": "2026-07-04T20:17:25.366Z",
+    "language": "python",
+    "code": "print(\"hi\");sh",
+    "review": {
+      "qualityScore": 0,
+      "issues": [
+        {
+          "line": 1,
+          "severity": "Critical",
+          "issue": "Syntax Error",
+          "suggestedFix": "Remove or complete the statement after the semicolon"
+        },
+        {
+          "line": 1,
+          "severity": "Moderate",
+          "issue": "Undefined variable or function",
+          "suggestedFix": "Define 'sh' or remove it"
+        }
+      ],
+      "summary": "The code has a syntax error and an undefined variable or function, making it impossible to run. It needs significant corrections to be functional."
+    },
+    "generatedTests": [
+      {
+        "name": "Normal Case",
+        "type": "normal",
+        "code": "const python = require('child_process'); const result = python.execSync('python -c \"print(\\'hi\\')\"').toString().trim(); assert.strictEqual(result, 'hi');"
+      },
+      {
+        "name": "Edge Case - Empty Input",
+        "type": "edge",
+        "code": "const python = require('child_process'); const result = python.execSync('python -c \"print(\\'\\')\"').toString().trim(); assert.strictEqual(result, '');"
+      },
+      {
+        "name": "Error Case - Invalid Syntax",
+        "type": "error",
+        "code": "const python = require('child_process'); try { python.execSync('python -c \"print(\\'hi\\') sh\"'); assert.fail('Expected an error'); } catch (e) { assert.ok(e); }"
+      }
+    ],
+    "testRun": {
+      "results": [
+        {
+          "name": "Normal Case",
+          "type": "normal",
+          "passed": null,
+          "error": "Sandboxed execution only supported for JavaScript in this build"
+        },
+        {
+          "name": "Edge Case - Empty Input",
+          "type": "edge",
+          "passed": null,
+          "error": "Sandboxed execution only supported for JavaScript in this build"
+        },
+        {
+          "name": "Error Case - Invalid Syntax",
+          "type": "error",
+          "passed": null,
+          "error": "Sandboxed execution only supported for JavaScript in this build"
+        }
+      ],
+      "passRate": null
+    },
+    "verdict": {
+      "verdict": "NOT_READY",
+      "reasoning": "The code has a low quality score and critical issues that need to be addressed before deployment.",
+      "blockingReasons": [
+        "Quality score must be 70 or higher",
+        "Critical issues must be resolved",
+        "Test pass rate must be 80% or higher"
+      ]
+    }
+  },
+  {
+    "id": "bca076dc-cbbf-4758-a921-819930077d6e",
+    "timestamp": "2026-07-04T20:17:10.929Z",
+    "language": "python",
+    "code": "print(\"hi\")",
+    "review": {
+      "qualityScore": 80,
+      "issues": [
+        {
+          "line": 1,
+          "severity": "Minor",
+          "issue": "Lack of function encapsulation",
+          "suggestedFix": "Wrap the print statement in a main function"
+        }
+      ],
+      "summary": "The code is simple and correct but lacks structure and encapsulation. It directly prints to the console without any error handling or flexibility. Overall, it is a basic and straightforward code snippet."
+    },
+    "generatedTests": [
+      {
+        "name": "Normal Case",
+        "type": "normal",
+        "code": "const { exec } = require('child_process'); exec('python -c \"print(\\'hi\\')\"', (error, stdout, stderr) => { console.assert(stdout === 'hi\\n'); });"
+      },
+      {
+        "name": "Edge Case - No Input",
+        "type": "edge",
+        "code": "const { exec } = require('child_process'); exec('python -c \"print(\\'hi\\')\"', (error, stdout, stderr) => { console.assert(stdout === 'hi\\n'); });"
+      },
+      {
+        "name": "Error Case - Invalid Syntax",
+        "type": "error",
+        "code": "const { exec } = require('child_process'); exec('python -c \"prnt(\\'hi\\')\"', (error, stdout, stderr) => { console.assert(error !== null); });"
+      }
+    ],
+    "testRun": {
+      "results": [
+        {
+          "name": "Normal Case",
+          "type": "normal",
+          "passed": null,
+          "error": "Sandboxed execution only supported for JavaScript in this build"
+        },
+        {
+          "name": "Edge Case - No Input",
+          "type": "edge",
+          "passed": null,
+          "error": "Sandboxed execution only supported for JavaScript in this build"
+        },
+        {
+          "name": "Error Case - Invalid Syntax",
+          "type": "error",
+          "passed": null,
+          "error": "Sandboxed execution only supported for JavaScript in this build"
+        }
+      ],
+      "passRate": null
+    },
+    "verdict": {
+      "verdict": "NOT_READY",
+      "reasoning": "The code is not ready for deployment due to unknown test pass rate and quality issues.",
+      "blockingReasons": [
+        "Unknown test pass rate",
+        "Quality score could be improved further"
+      ]
+    }
+  },
+  {
+    "id": "a4d25e4d-41cf-4dfb-b990-60a64b0a935f",
+    "timestamp": "2026-07-04T20:15:07.800Z",
+    "language": "javascript",
+    "code": "class Solution {\n    public boolean isPalindrome(String s) {\n\n        StringBuilder sb = new StringBuilder();\n\n        for (char ch : s.toCharArray()) {\n            if (Character.isLetterOrDigit(ch)) {\n                sb.append(Character.toLowerCase(ch));\n            }\n        }\n\n        String s1 = sb.toString();\n\n        sb.reverse();\n\n        String s2 = sb.toString();\n\n        if (s1.equals(s2))\n            return true;\n        else\n            return false;\n    }\n}",
+    "review": {
+      "qualityScore": 80,
+      "issues": [
+        {
+          "line": 1,
+          "severity": "Moderate",
+          "issue": "Incorrect language syntax",
+          "suggestedFix": "Change 'public boolean' to no access modifier since JavaScript does not support access modifiers like Java"
+        },
+        {
+          "line": 2,
+          "severity": "Moderate",
+          "issue": "Incorrect method declaration",
+          "suggestedFix": "Change 'public boolean isPalindrome(String s)' to 'isPalindrome(s)' since JavaScript does not support method declarations like Java"
+        },
+        {
+          "line": 11,
+          "severity": "Minor",
+          "issue": "Unnecessary if-else statement",
+          "suggestedFix": "Change 'if (s1.equals(s2)) return true; else return false;' to 'return s1 === s2;'"
+        },
+        {
+          "line": null,
+          "severity": "Moderate",
+          "issue": "StringBuilder is not a native JavaScript class",
+          "suggestedFix": "Use JavaScript's built-in string methods or Array.prototype methods to achieve the same result"
+        }
+      ],
+      "summary": "The provided code appears to be written in Java, not JavaScript, and has some syntax issues and unnecessary code. It can be simplified and rewritten in JavaScript for better quality and readability."
+    },
+    "generatedTests": [
+      {
+        "name": "Normal Case - Palindrome",
+        "type": "normal",
+        "code": "const solution = new Solution(); assert.strictEqual(solution.isPalindrome('A man, a plan, a canal: Panama'), true);"
+      },
+      {
+        "name": "Normal Case - Not Palindrome",
+        "type": "normal",
+        "code": "const solution = new Solution(); assert.strictEqual(solution.isPalindrome('hello'), false);"
+      },
+      {
+        "name": "Edge Case - Single Character",
+        "type": "edge",
+        "code": "const solution = new Solution(); assert.strictEqual(solution.isPalindrome('a'), true);"
+      },
+      {
+        "name": "Edge Case - Empty String",
+        "type": "edge",
+        "code": "const solution = new Solution(); assert.strictEqual(solution.isPalindrome(''), true);"
+      },
+      {
+        "name": "Error Case - Null Input",
+        "type": "error",
+        "code": "const solution = new Solution(); assert.throws(() => solution.isPalindrome(null), TypeError);"
+      },
+      {
+        "name": "Edge Case - Numbers Only",
+        "type": "edge",
+        "code": "const solution = new Solution(); assert.strictEqual(solution.isPalindrome('12321'), true);"
+      },
+      {
+        "name": "Edge Case - Mixed Case",
+        "type": "edge",
+        "code": "const solution = new Solution(); assert.strictEqual(solution.isPalindrome('Abba'), true);"
+      }
+    ],
+    "testRun": {
+      "results": [
+        {
+          "name": "Normal Case - Palindrome",
+          "type": "normal",
+          "passed": false,
+          "error": "C:\\Users\\rajesh\\AppData\\Local\\Temp\\codeforge_test_dc499dc9-8daa-4d2c-871e-4c8212d34014.js:4\r\n    public boolean isPalindrome(String s) {\r\n           ^^^^^^^\r\n\r\nSyntaxError: Unexpected identifier 'boolean'\r\n    at wrapSafe (node:internal/modules/cjs/loader:1762:18)\r\n    at Module._compile (node:internal/modules/cjs/loader:1803:20)\r\n    at Object..js (node:internal/modules/cjs/loader:1969:10)\r\n    at Module.load (node:internal/modules/cjs/loader:1552:32)\r\n    at Module._load (node:internal/modules/cjs/loader:1354:12)\r\n    at wrapModuleLoad (node:internal/modules/cjs/loader:255:19)\r\n    at Module.executeUserEntryPoint [as runMain] (node:internal/modules/run_main:154:5)\r\n    at node:internal/main/run_main_module:33:47\r\n\r\nNode.js v25.8.1\r\n"
+        },
+        {
+          "name": "Normal Case - Not Palindrome",
+          "type": "normal",
+          "passed": false,
+          "error": "C:\\Users\\rajesh\\AppData\\Local\\Temp\\codeforge_test_45ef4919-43d0-4413-bf89-2b22a7421dd6.js:4\r\n    public boolean isPalindrome(String s) {\r\n           ^^^^^^^\r\n\r\nSyntaxError: Unexpected identifier 'boolean'\r\n    at wrapSafe (node:internal/modules/cjs/loader:1762:18)\r\n    at Module._compile (node:internal/modules/cjs/loader:1803:20)\r\n    at Object..js (node:internal/modules/cjs/loader:1969:10)\r\n    at Module.load (node:internal/modules/cjs/loader:1552:32)\r\n    at Module._load (node:internal/modules/cjs/loader:1354:12)\r\n    at wrapModuleLoad (node:internal/modules/cjs/loader:255:19)\r\n    at Module.executeUserEntryPoint [as runMain] (node:internal/modules/run_main:154:5)\r\n    at node:internal/main/run_main_module:33:47\r\n\r\nNode.js v25.8.1\r\n"
+        },
+        {
+          "name": "Edge Case - Single Character",
+          "type": "edge",
+          "passed": false,
+          "error": "C:\\Users\\rajesh\\AppData\\Local\\Temp\\codeforge_test_fc499c34-5d2c-4a8c-a3fc-14f475308acb.js:4\r\n    public boolean isPalindrome(String s) {\r\n           ^^^^^^^\r\n\r\nSyntaxError: Unexpected identifier 'boolean'\r\n    at wrapSafe (node:internal/modules/cjs/loader:1762:18)\r\n    at Module._compile (node:internal/modules/cjs/loader:1803:20)\r\n    at Object..js (node:internal/modules/cjs/loader:1969:10)\r\n    at Module.load (node:internal/modules/cjs/loader:1552:32)\r\n    at Module._load (node:internal/modules/cjs/loader:1354:12)\r\n    at wrapModuleLoad (node:internal/modules/cjs/loader:255:19)\r\n    at Module.executeUserEntryPoint [as runMain] (node:internal/modules/run_main:154:5)\r\n    at node:internal/main/run_main_module:33:47\r\n\r\nNode.js v25.8.1\r\n"
+        },
+        {
+          "name": "Edge Case - Empty String",
+          "type": "edge",
+          "passed": false,
+          "error": "C:\\Users\\rajesh\\AppData\\Local\\Temp\\codeforge_test_80cbfc32-56e3-47c5-869e-c7232085a941.js:4\r\n    public boolean isPalindrome(String s) {\r\n           ^^^^^^^\r\n\r\nSyntaxError: Unexpected identifier 'boolean'\r\n    at wrapSafe (node:internal/modules/cjs/loader:1762:18)\r\n    at Module._compile (node:internal/modules/cjs/loader:1803:20)\r\n    at Object..js (node:internal/modules/cjs/loader:1969:10)\r\n    at Module.load (node:internal/modules/cjs/loader:1552:32)\r\n    at Module._load (node:internal/modules/cjs/loader:1354:12)\r\n    at wrapModuleLoad (node:internal/modules/cjs/loader:255:19)\r\n    at Module.executeUserEntryPoint [as runMain] (node:internal/modules/run_main:154:5)\r\n    at node:internal/main/run_main_module:33:47\r\n\r\nNode.js v25.8.1\r\n"
+        },
+        {
+          "name": "Error Case - Null Input",
+          "type": "error",
+          "passed": false,
+          "error": "C:\\Users\\rajesh\\AppData\\Local\\Temp\\codeforge_test_03939263-6ff1-4cbc-9902-24984d987c48.js:4\r\n    public boolean isPalindrome(String s) {\r\n           ^^^^^^^\r\n\r\nSyntaxError: Unexpected identifier 'boolean'\r\n    at wrapSafe (node:internal/modules/cjs/loader:1762:18)\r\n    at Module._compile (node:internal/modules/cjs/loader:1803:20)\r\n    at Object..js (node:internal/modules/cjs/loader:1969:10)\r\n    at Module.load (node:internal/modules/cjs/loader:1552:32)\r\n    at Module._load (node:internal/modules/cjs/loader:1354:12)\r\n    at wrapModuleLoad (node:internal/modules/cjs/loader:255:19)\r\n    at Module.executeUserEntryPoint [as runMain] (node:internal/modules/run_main:154:5)\r\n    at node:internal/main/run_main_module:33:47\r\n\r\nNode.js v25.8.1\r\n"
+        },
+        {
+          "name": "Edge Case - Numbers Only",
+          "type": "edge",
+          "passed": false,
+          "error": "C:\\Users\\rajesh\\AppData\\Local\\Temp\\codeforge_test_ce22dbe8-68df-49d3-8bb6-42929a9453ae.js:4\r\n    public boolean isPalindrome(String s) {\r\n           ^^^^^^^\r\n\r\nSyntaxError: Unexpected identifier 'boolean'\r\n    at wrapSafe (node:internal/modules/cjs/loader:1762:18)\r\n    at Module._compile (node:internal/modules/cjs/loader:1803:20)\r\n    at Object..js (node:internal/modules/cjs/loader:1969:10)\r\n    at Module.load (node:internal/modules/cjs/loader:1552:32)\r\n    at Module._load (node:internal/modules/cjs/loader:1354:12)\r\n    at wrapModuleLoad (node:internal/modules/cjs/loader:255:19)\r\n    at Module.executeUserEntryPoint [as runMain] (node:internal/modules/run_main:154:5)\r\n    at node:internal/main/run_main_module:33:47\r\n\r\nNode.js v25.8.1\r\n"
+        },
+        {
+          "name": "Edge Case - Mixed Case",
+          "type": "edge",
+          "passed": false,
+          "error": "C:\\Users\\rajesh\\AppData\\Local\\Temp\\codeforge_test_7019b662-0c81-4e3c-84bf-3a61654764ff.js:4\r\n    public boolean isPalindrome(String s) {\r\n           ^^^^^^^\r\n\r\nSyntaxError: Unexpected identifier 'boolean'\r\n    at wrapSafe (node:internal/modules/cjs/loader:1762:18)\r\n    at Module._compile (node:internal/modules/cjs/loader:1803:20)\r\n    at Object..js (node:internal/modules/cjs/loader:1969:10)\r\n    at Module.load (node:internal/modules/cjs/loader:1552:32)\r\n    at Module._load (node:internal/modules/cjs/loader:1354:12)\r\n    at wrapModuleLoad (node:internal/modules/cjs/loader:255:19)\r\n    at Module.executeUserEntryPoint [as runMain] (node:internal/modules/run_main:154:5)\r\n    at node:internal/main/run_main_module:33:47\r\n\r\nNode.js v25.8.1\r\n"
+        }
+      ],
+      "passRate": 0
+    },
+    "verdict": {
+      "verdict": "NOT_READY",
+      "reasoning": "The code has a quality score of 80 but has zero Critical issues. However, it has a test pass rate of 0%, which is below the required 80%. Additionally, the code has syntax errors due to incorrect JavaScript syntax.",
+      "blockingReasons": [
+        "Test pass rate is 0%, which is below the required 80%",
+        "Syntax errors due to incorrect JavaScript syntax, such as using Java syntax in JavaScript code"
+      ]
+    }
+  },
+  {
+    "id": "af5b4880-1487-4faf-b9a6-b60d91236012",
+    "timestamp": "2026-07-04T19:41:52.731Z",
+    "language": "javascript",
+    "code": "function findMax(arr) {\n    let max = arr[0];\n\n    for (let num of arr) {\n        if (num > max) {\n            max = num;\n        }\n    }\n\n    return max;\n}\n\nconsole.log(findMax([5, 8, 2, 10, 3])); // 10",
+    "review": {
+      "qualityScore": 80,
+      "issues": [
+        {
+          "line": 3,
+          "severity": "Moderate",
+          "issue": "Assumes array is non-empty",
+          "suggestedFix": "Add a check for empty array at the beginning of the function"
+        },
+        {
+          "line": null,
+          "severity": "Minor",
+          "issue": "Does not handle non-numeric values",
+          "suggestedFix": "Add a check to ensure all elements in the array are numbers"
+        }
+      ],
+      "summary": "The code is generally well-structured but lacks error checking for edge cases such as empty arrays and non-numeric values. It correctly finds the maximum value in an array of numbers."
+    },
+    "generatedTests": [
+      {
+        "name": "normal case",
+        "type": "normal",
+        "code": "const assert = require('assert'); assert.strictEqual(findMax([5, 8, 2, 10, 3]), 10);"
+      },
+      {
+        "name": "single element array",
+        "type": "edge",
+        "code": "const assert = require('assert'); assert.strictEqual(findMax([10]), 10);"
+      },
+      {
+        "name": "empty array",
+        "type": "error",
+        "code": "const assert = require('assert'); try { findMax([]); assert.fail('Expected an error'); } catch (e) { assert.strictEqual(e.message, 'Cannot read properties of undefined (reading '0')'); }"
+      },
+      {
+        "name": "array with negative numbers",
+        "type": "normal",
+        "code": "const assert = require('assert'); assert.strictEqual(findMax([-5, -8, -2, -10, -3]), -2);"
+      },
+      {
+        "name": "array with duplicate max",
+        "type": "normal",
+        "code": "const assert = require('assert'); assert.strictEqual(findMax([5, 8, 2, 10, 10, 3]), 10);"
+      }
+    ],
+    "testRun": {
+      "results": [
+        {
+          "name": "normal case",
+          "type": "normal",
+          "passed": true,
+          "error": null
+        },
+        {
+          "name": "single element array",
+          "type": "edge",
+          "passed": true,
+          "error": null
+        },
+        {
+          "name": "empty array",
+          "type": "error",
+          "passed": false,
+          "error": "C:\\Users\\rajesh\\AppData\\Local\\Temp\\codeforge_test_c710452d-b866-4732-84e8-aae6ff27a2be.js:18\r\n  const assert = require('assert'); try { findMax([]); assert.fail('Expected an error'); } catch (e) { assert.strictEqual(e.message, 'Cannot read properties of undefined (reading '0')'); }\r\n                                                                                                                                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\r\n\r\nSyntaxError: missing ) after argument list\r\n    at wrapSafe (node:internal/modules/cjs/loader:1762:18)\r\n    at Module._compile (node:internal/modules/cjs/loader:1803:20)\r\n    at Object..js (node:internal/modules/cjs/loader:1969:10)\r\n    at Module.load (node:internal/modules/cjs/loader:1552:32)\r\n    at Module._load (node:internal/modules/cjs/loader:1354:12)\r\n    at wrapModuleLoad (node:internal/modules/cjs/loader:255:19)\r\n    at Module.executeUserEntryPoint [as runMain] (node:internal/modules/run_main:154:5)\r\n    at node:internal/main/run_main_module:33:47\r\n\r\nNode.js v25.8.1\r\n"
+        },
+        {
+          "name": "array with negative numbers",
+          "type": "normal",
+          "passed": true,
+          "error": null
+        },
+        {
+          "name": "array with duplicate max",
+          "type": "normal",
+          "passed": true,
+          "error": null
+        }
+      ],
+      "passRate": 80
+    },
+    "verdict": {
+      "verdict": "NOT_READY",
+      "reasoning": "The code has a test pass rate of 80% which meets the criteria, and a quality score of 80 which also meets the criteria, but there are issues that need to be addressed, including a Moderate issue and a failed test case for an empty array.",
+      "blockingReasons": [
+        "Fix the Moderate issue 'Assumes array is non-empty' by adding a check for empty array at the beginning of the function",
+        "Fix the failed test case for an empty array"
+      ]
+    }
+  },
+  {
+    "id": "60f3b74c-021d-4825-916b-e848cd6d8435",
+    "timestamp": "2026-07-04T19:28:26.473Z",
+    "language": "javascript",
+    "code": "class Solution {\n    public boolean isPalindrome(String s) {\n\n        StringBuilder sb = new StringBuilder();\n\n        for (char ch : s.toCharArray()) {\n            if (Character.isLetterOrDigit(ch)) {\n                sb.append(Character.toLowerCase(ch));\n            }\n        }\n\n        String s1 = sb.toString();\n\n        sb.reverse();\n\n        String s2 = sb.toString();\n\n        if (s1.equals(s2))\n            return true;\n        else\n            return false;\n    }\n}",
+    "review": {
+      "qualityScore": 80,
+      "issues": [
+        {
+          "line": 1,
+          "severity": "Moderate",
+          "issue": "Incorrect language syntax",
+          "suggestedFix": "Change 'public boolean' to no access modifier or 'function isPalindrome' since this is JavaScript, not Java"
+        },
+        {
+          "line": null,
+          "severity": "Minor",
+          "issue": "Unused class declaration",
+          "suggestedFix": "Remove 'class Solution' since it's not being used in JavaScript"
+        },
+        {
+          "line": 11,
+          "severity": "Minor",
+          "issue": "Redundant if-else statement",
+          "suggestedFix": "Replace with 'return s1 === s2'"
+        }
+      ],
+      "summary": "The provided code appears to be written in Java instead of JavaScript, and has some minor issues with redundancy and unused declarations. With corrections, it can effectively check if a given string is a palindrome."
+    },
+    "generatedTests": [
+      {
+        "name": "Normal Case - Palindrome",
+        "type": "normal",
+        "code": "const assert = require('assert'); assert.strictEqual(isPalindrome('A man, a plan, a canal: Panama'), true);"
+      },
+      {
+        "name": "Normal Case - Not Palindrome",
+        "type": "normal",
+        "code": "const assert = require('assert'); assert.strictEqual(isPalindrome('hello'), false);"
+      },
+      {
+        "name": "Edge Case - Empty String",
+        "type": "edge",
+        "code": "const assert = require('assert'); assert.strictEqual(isPalindrome(''), true);"
+      },
+      {
+        "name": "Edge Case - Single Character",
+        "type": "edge",
+        "code": "const assert = require('assert'); assert.strictEqual(isPalindrome('a'), true);"
+      },
+      {
+        "name": "Error Case - Null Input",
+        "type": "error",
+        "code": "const assert = require('assert'); try { isPalindrome(null); assert.fail('Expected an error'); } catch (e) { assert.strictEqual(e instanceof TypeError, true); }"
+      },
+      {
+        "name": "Error Case - Non-String Input",
+        "type": "error",
+        "code": "const assert = require('assert'); try { isPalindrome(123); assert.fail('Expected an error'); } catch (e) { assert.strictEqual(e instanceof TypeError, true); }"
+      }
+    ],
+    "testRun": {
+      "results": [
+        {
+          "name": "Normal Case - Palindrome",
+          "type": "normal",
+          "passed": false,
+          "error": "C:\\Users\\rajesh\\AppData\\Local\\Temp\\codeforge_test_9fab3324-7595-4269-a079-a55d96a97b45.js:4\r\n    public boolean isPalindrome(String s) {\r\n           ^^^^^^^\r\n\r\nSyntaxError: Unexpected identifier 'boolean'\r\n    at wrapSafe (node:internal/modules/cjs/loader:1762:18)\r\n    at Module._compile (node:internal/modules/cjs/loader:1803:20)\r\n    at Object..js (node:internal/modules/cjs/loader:1969:10)\r\n    at Module.load (node:internal/modules/cjs/loader:1552:32)\r\n    at Module._load (node:internal/modules/cjs/loader:1354:12)\r\n    at wrapModuleLoad (node:internal/modules/cjs/loader:255:19)\r\n    at Module.executeUserEntryPoint [as runMain] (node:internal/modules/run_main:154:5)\r\n    at node:internal/main/run_main_module:33:47\r\n\r\nNode.js v25.8.1\r\n"
+        },
+        {
+          "name": "Normal Case - Not Palindrome",
+          "type": "normal",
+          "passed": false,
+          "error": "C:\\Users\\rajesh\\AppData\\Local\\Temp\\codeforge_test_cc814b92-316a-4505-91cd-158ce2c83a39.js:4\r\n    public boolean isPalindrome(String s) {\r\n           ^^^^^^^\r\n\r\nSyntaxError: Unexpected identifier 'boolean'\r\n    at wrapSafe (node:internal/modules/cjs/loader:1762:18)\r\n    at Module._compile (node:internal/modules/cjs/loader:1803:20)\r\n    at Object..js (node:internal/modules/cjs/loader:1969:10)\r\n    at Module.load (node:internal/modules/cjs/loader:1552:32)\r\n    at Module._load (node:internal/modules/cjs/loader:1354:12)\r\n    at wrapModuleLoad (node:internal/modules/cjs/loader:255:19)\r\n    at Module.executeUserEntryPoint [as runMain] (node:internal/modules/run_main:154:5)\r\n    at node:internal/main/run_main_module:33:47\r\n\r\nNode.js v25.8.1\r\n"
+        },
+        {
+          "name": "Edge Case - Empty String",
+          "type": "edge",
+          "passed": false,
+          "error": "C:\\Users\\rajesh\\AppData\\Local\\Temp\\codeforge_test_f6b54f3f-f8d1-426d-abad-5a17cd1b180a.js:4\r\n    public boolean isPalindrome(String s) {\r\n           ^^^^^^^\r\n\r\nSyntaxError: Unexpected identifier 'boolean'\r\n    at wrapSafe (node:internal/modules/cjs/loader:1762:18)\r\n    at Module._compile (node:internal/modules/cjs/loader:1803:20)\r\n    at Object..js (node:internal/modules/cjs/loader:1969:10)\r\n    at Module.load (node:internal/modules/cjs/loader:1552:32)\r\n    at Module._load (node:internal/modules/cjs/loader:1354:12)\r\n    at wrapModuleLoad (node:internal/modules/cjs/loader:255:19)\r\n    at Module.executeUserEntryPoint [as runMain] (node:internal/modules/run_main:154:5)\r\n    at node:internal/main/run_main_module:33:47\r\n\r\nNode.js v25.8.1\r\n"
+        },
+        {
+          "name": "Edge Case - Single Character",
+          "type": "edge",
+          "passed": false,
+          "error": "C:\\Users\\rajesh\\AppData\\Local\\Temp\\codeforge_test_077f5bb9-b865-4f26-ae4a-eede8181e052.js:4\r\n    public boolean isPalindrome(String s) {\r\n           ^^^^^^^\r\n\r\nSyntaxError: Unexpected identifier 'boolean'\r\n    at wrapSafe (node:internal/modules/cjs/loader:1762:18)\r\n    at Module._compile (node:internal/modules/cjs/loader:1803:20)\r\n    at Object..js (node:internal/modules/cjs/loader:1969:10)\r\n    at Module.load (node:internal/modules/cjs/loader:1552:32)\r\n    at Module._load (node:internal/modules/cjs/loader:1354:12)\r\n    at wrapModuleLoad (node:internal/modules/cjs/loader:255:19)\r\n    at Module.executeUserEntryPoint [as runMain] (node:internal/modules/run_main:154:5)\r\n    at node:internal/main/run_main_module:33:47\r\n\r\nNode.js v25.8.1\r\n"
+        },
+        {
+          "name": "Error Case - Null Input",
+          "type": "error",
+          "passed": false,
+          "error": "C:\\Users\\rajesh\\AppData\\Local\\Temp\\codeforge_test_e19e64f8-f3a1-4846-9ffe-84e4644f9fe4.js:4\r\n    public boolean isPalindrome(String s) {\r\n           ^^^^^^^\r\n\r\nSyntaxError: Unexpected identifier 'boolean'\r\n    at wrapSafe (node:internal/modules/cjs/loader:1762:18)\r\n    at Module._compile (node:internal/modules/cjs/loader:1803:20)\r\n    at Object..js (node:internal/modules/cjs/loader:1969:10)\r\n    at Module.load (node:internal/modules/cjs/loader:1552:32)\r\n    at Module._load (node:internal/modules/cjs/loader:1354:12)\r\n    at wrapModuleLoad (node:internal/modules/cjs/loader:255:19)\r\n    at Module.executeUserEntryPoint [as runMain] (node:internal/modules/run_main:154:5)\r\n    at node:internal/main/run_main_module:33:47\r\n\r\nNode.js v25.8.1\r\n"
+        },
+        {
+          "name": "Error Case - Non-String Input",
+          "type": "error",
+          "passed": false,
+          "error": "C:\\Users\\rajesh\\AppData\\Local\\Temp\\codeforge_test_4fcc859d-86b3-4483-ba3b-d23e7466196b.js:4\r\n    public boolean isPalindrome(String s) {\r\n           ^^^^^^^\r\n\r\nSyntaxError: Unexpected identifier 'boolean'\r\n    at wrapSafe (node:internal/modules/cjs/loader:1762:18)\r\n    at Module._compile (node:internal/modules/cjs/loader:1803:20)\r\n    at Object..js (node:internal/modules/cjs/loader:1969:10)\r\n    at Module.load (node:internal/modules/cjs/loader:1552:32)\r\n    at Module._load (node:internal/modules/cjs/loader:1354:12)\r\n    at wrapModuleLoad (node:internal/modules/cjs/loader:255:19)\r\n    at Module.executeUserEntryPoint [as runMain] (node:internal/modules/run_main:154:5)\r\n    at node:internal/main/run_main_module:33:47\r\n\r\nNode.js v25.8.1\r\n"
+        }
+      ],
+      "passRate": 0
+    },
+    "verdict": {
+      "verdict": "NOT_READY",
+      "reasoning": "The code has a quality score of 80 but has critical syntax errors and zero test pass rate.",
+      "blockingReasons": [
+        "Syntax errors due to incorrect language syntax",
+        "Zero test pass rate due to syntax errors"
+      ]
+    }
+  }
+]

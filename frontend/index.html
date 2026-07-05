@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>CodeForge</title>
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="logo">⚒ CodeForge</div>
+    <div class="tagline">Review. Test. Deploy — automatically.</div>
+  </header>
+
+  <main class="layout">
+    <section class="input-panel">
+      <h2>Submit Code</h2>
+      <label for="language">Language</label>
+      <select id="language">
+        <option value="javascript">JavaScript</option>
+        <option value="python">Python</option>
+        <option value="java">Java</option>
+      </select>
+
+      <label for="codeInput">Code</label>
+      <textarea id="codeInput" placeholder="Paste your function here..."></textarea>
+
+      <button id="submitBtn">Forge It ⚒</button>
+      <p class="hint">Note: sandboxed test execution currently supports JavaScript only.</p>
+      <div id="loadingMsg" class="loading hidden">Running review → generating tests → checking deploy readiness...</div>
+    </section>
+
+    <section class="result-panel" id="resultPanel">
+      <h2>Result</h2>
+      <div id="resultContent" class="empty-state">Submit code to see the review, generated tests, and deploy verdict here.</div>
+    </section>
+  </main>
+
+  <section class="history-panel">
+    <h2>Submission History</h2>
+    <div id="historyList"></div>
+  </section>
+
+  <script src="js/app.js"></script>
+</body>
+</html>

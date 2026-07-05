@@ -1,0 +1,187 @@
+:root {
+  --bg: #0f1115;
+  --panel: #171a21;
+  --border: #2a2e38;
+  --text: #e6e8eb;
+  --muted: #9aa1ac;
+  --accent: #ff7a45;
+  --green: #4caf7d;
+  --red: #e5534b;
+  --yellow: #d9a441;
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  font-family: 'Segoe UI', Roboto, sans-serif;
+  background: var(--bg);
+  color: var(--text);
+}
+
+.topbar {
+  padding: 20px 32px;
+  border-bottom: 1px solid var(--border);
+  display: flex;
+  align-items: baseline;
+  gap: 16px;
+}
+
+.logo {
+  font-size: 24px;
+  font-weight: 700;
+  color: var(--accent);
+}
+
+.tagline {
+  color: var(--muted);
+  font-size: 14px;
+}
+
+.layout {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 24px;
+  padding: 24px 32px;
+}
+
+@media (max-width: 900px) {
+  .layout { grid-template-columns: 1fr; }
+}
+
+.input-panel, .result-panel, .history-panel {
+  background: var(--panel);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 20px;
+}
+
+.history-panel {
+  margin: 0 32px 32px 32px;
+}
+
+h2 {
+  margin-top: 0;
+  font-size: 16px;
+  color: var(--text);
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: var(--muted);
+}
+
+label {
+  display: block;
+  margin: 12px 0 6px;
+  font-size: 13px;
+  color: var(--muted);
+}
+
+select, textarea {
+  width: 100%;
+  background: #0f1115;
+  color: var(--text);
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  padding: 10px;
+  font-family: 'Fira Code', monospace;
+  font-size: 13px;
+}
+
+textarea {
+  min-height: 260px;
+  resize: vertical;
+}
+
+button#submitBtn {
+  margin-top: 16px;
+  background: var(--accent);
+  color: #0f1115;
+  border: none;
+  padding: 12px 20px;
+  border-radius: 6px;
+  font-weight: 700;
+  cursor: pointer;
+  font-size: 14px;
+}
+
+button#submitBtn:hover { opacity: 0.9; }
+button#submitBtn:disabled { opacity: 0.5; cursor: not-allowed; }
+
+.hint {
+  color: var(--muted);
+  font-size: 12px;
+  margin-top: 8px;
+}
+
+.loading {
+  margin-top: 12px;
+  color: var(--accent);
+  font-size: 13px;
+}
+.loading.hidden { display: none; }
+
+.empty-state {
+  color: var(--muted);
+  font-size: 14px;
+}
+
+.score-badge {
+  display: inline-block;
+  padding: 4px 12px;
+  border-radius: 20px;
+  font-weight: 700;
+  font-size: 13px;
+}
+
+.verdict-ready {
+  background: rgba(76, 175, 125, 0.15);
+  color: var(--green);
+  border: 1px solid var(--green);
+}
+
+.verdict-not-ready {
+  background: rgba(229, 83, 75, 0.15);
+  color: var(--red);
+  border: 1px solid var(--red);
+}
+
+.issue-card {
+  border-left: 3px solid var(--yellow);
+  background: #0f1115;
+  padding: 10px 14px;
+  margin: 8px 0;
+  border-radius: 4px;
+  font-size: 13px;
+}
+
+.issue-card.critical { border-left-color: var(--red); }
+.issue-card.minor { border-left-color: var(--muted); }
+
+.test-row {
+  display: flex;
+  justify-content: space-between;
+  padding: 8px 0;
+  border-bottom: 1px solid var(--border);
+  font-size: 13px;
+}
+
+.pass { color: var(--green); }
+.fail { color: var(--red); }
+
+.history-item {
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  padding: 12px;
+  margin-bottom: 10px;
+  font-size: 13px;
+  cursor: pointer;
+}
+
+.history-item:hover { border-color: var(--accent); }
+
+.section-block { margin-top: 20px; }
+.section-block h3 {
+  font-size: 14px;
+  color: var(--text);
+  margin-bottom: 8px;
+}
